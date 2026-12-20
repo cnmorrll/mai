@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Website Pribadi</title>
+<link href="<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+    --bg:#0847d6;
+    --deep:#04156b;
+    --cyan:#355eb2;
+    --white:#ffffff;
+    --red:#ff3358;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){color-scheme:dark;--bg:#04206e;--deep:#020a35}}
+:root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#04206e;--deep:#020a35
+}
+html{
+    scroll-padding-top:env(safe-area-inset-top,0px)
+}
+*{box-sizing:border-box;margin:0}
+body{
+    background:var(--bg);
+    color:var(--white);
+    font:400 17px/1.6 Barlow,sans-serif;
+    min-height:100vh;overflow-x:hidden
+}
+.moon{
+    position:fixed;
+    right:-12vmin;top:-12vmin;
+    width:62vmin;height:62vmin;
+    border-radius:50%;
+    background:var(--cyan);
+    opacity:.22;z-index:-1
+}
+.water{
+    position:fixed;
+    inset:45% -20% -20%;
+    background:var(--deep);
+    transform:rotate(-9deg);z-index:-1
+}
+main{
+    max-width:960px;
+    margin:auto;
+    padding:32px 20px 64px
+}
+h1,h2,h3,nav a{
+    font-family:'Barlow Condensed',Impact,sans-serif;
+    font-style:italic;
+    font-weight:800;
+    line-height:1
+}
+h1{
+    font-size:clamp(3.2rem,13vw,7.5rem)
+}
+h2{
+    font-size:clamp(2.6rem,9vw,4.5rem);
+    color:var(--cyan);margin-bottom:20px
+}
+h3{
+    font-size:1.7rem
+}
+nav{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    margin:28px 0
+}
+nav a{
+    color:var(--white);
+    text-decoration:none;
+    font-size:clamp(2.4rem,8vw,4rem);
+    padding:2px 28px 6px 14px;
+    transform:rotate(-5deg);
+    transition:transform .15s
+}
+nav a:nth-child(even){
+    margin-left:36px
+}
+nav a:hover,nav a:focus-visible{
+    background:var(--white);
+    color:var(--deep);
+    outline:0;
+    transform:rotate(-5deg) translateX(18px);
+    clip-path:polygon(0 0,100% 12%,92% 100%,3% 88%);
+    box-shadow:inset 10px 0 var(--red)
+}
+section{
+    display:none
+}
+section.on{
+    display:block;
+    animation:in .60s ease-out
+}
+@keyframes in{
+    from{
+        transform:translateX(-40px);
+        opacity:0
+    }
+}
+@media (prefers-reduced-motion:reduce){
+    *{
+        animation:none!important;
+        transition:none!important
+    }
+}
+.panel{
+    background:var(--white);
+    color:var(--deep);
+    padding:22px 28px;
+    margin-bottom:16px;
+    clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);
+    border-left:10px solid var(--red)
+}
+.back{
+    display:inline-block;
+    margin-top:20px;
+    color:var(--deep);
+    background:var(--cyan);
+    padding:8px 24px;
+    font-weight:600;
+    transform:skewX(-12deg);
+    text-decoration:none
+}
+.back:focus-visible{
+    outline:3px solid var(--white)
+}
+.stat{
+    display:grid;
+    grid-template-columns:minmax(90px,170px) 1fr;
+    gap:14px;
+    align-items:center;
+    margin:14px 0;font-weight:600
+}
+.bar{
+    height:16px;
+    background:var(--deep);
+    transform:skewX(-20deg)
+}
+.bar i{
+    display:block;
+    height:100%;
+    background:var(--cyan);
+    width:var(--v)
+}
+.date{
+    font-weight:600;
+    border-bottom:3px solid var(--cyan);
+    display:inline-block;
+    margin-bottom:24px
+    }
+</style>
+</head>
+<body>
+<div class="moon"></div><div class="water"></div>
+<main>
+<section id="beranda">
+  <p class="date" id="tgl"></p>
+  <h1>Maiza's Portofolio</h1>
+  <p>A newbie to Web Development. Loves Music and Gaming so much!</p>
+  <nav aria-label="Menu utama">
+    <a href="#tentang">Profile</a>
+    <a href="#karya">Works</a>
+    <a href="#keahlian">Skills</a>
+    <a href="#kontak">Contact</a>
+  </nav>
+</section>
+<section id="tentang">
+  <h2>Profile</h2>
+  <div class="panel"><p>Halo! Nama aku <b>Ananda Maiza Zafira</b> dari Palembang. Aku Mahasiswa Sistem Informasi Universitas Sriwiaya Angkatan 2026.  Ini adalah salah satu website pertama yang aku buat, i'm so sorry for any mistakes TT</p></div>
+  <a class="back" href="#beranda">Kembali</a>
+</section>
+<section id="karya">
+  <h2>Karya</h2>
+  <div class="panel"><h3>Mimpi Tak Terbatas</h3><p>1 dari 7 author yang berkontribusi dalam antalogi ini. Dengan cerpen berjudul <i>"Kembali Pada Dirimu."</i> Buku ini dirilis pada 22 September 2022.</p></div>
+  <div class="panel"><h3>Hobbies Page</h3><p>Melalui HTML, JavaScript, dan CSS, membuat halaman tentang hobi pribadi. </p></div>
+  <div class="panel"><h3>Kalender</h3><p>Dengan sistem yang sama, membuat kalender dengan UI yang terinspirasi dari game favorit agar lebih menarik dan mudah mencatat jadwal</p></div>
+  <a class="back" href="#beranda">Kembali</a>
+</section>
+<section id="keahlian">
+  <h2>Keahlian</h2>
+  <div class="stat">HTML & CSS<div class="bar"><i style="--v:30%"></i></div></div>
+  <div class="stat">JavaScript<div class="bar"><i style="--v:30%"></i></div></div>
+  <div class="stat">Desain UI<div class="bar"><i style="--v:30%"></i></div></div>
+  <a class="back" href="#beranda">Kembali</a>
+</section>
+<section id="kontak">
+  <h2>Kontak</h2>
+  <div class="panel"><p>Email: maizanandazf@gmail.com<br>Linkedin: www.linkedin.com/in/anandamaiza<br>Instagram: @maizanand</p></div>
+  <a class="back" href="#beranda">Kembali</a>
+</section>
+</main>
+<script>
+const views=[...document.querySelectorAll('section')];
+function show(){
+  const id=location.hash.slice(1);
+  const t=views.find(s=>s.id===id)||views[0];
+  views.forEach(s=>s.classList.toggle('on',s===t));
+  scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+document.getElementById('tgl').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
+const links=[...document.querySelectorAll('nav a')];
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){location.hash='beranda';return}
+  const d={ArrowDown:1,ArrowUp:-1}[e.key];
+  if(!d||!views[0].classList.contains('on'))return;
+  e.preventDefault();
+  const i=links.indexOf(document.activeElement);
+  links[i<0?0:(i+d+links.length)%links.length].focus();
+});
+</script>
+</body>
+</html>
